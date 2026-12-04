@@ -5,7 +5,7 @@
   Note: A key used in a front-end-only student project is visible to visitors.
   For production, move API requests behind a server-side endpoint.
 */
-const API_KEY = "YOUR_OPENWEATHERMAP_API_KEY";
+const API_KEY = "1d46dc156d61cab1b3460e3c0b5d1da0";
 const API_BASE = "https://api.openweathermap.org/data/2.5";
 
 const $ = (id) => document.getElementById(id);
@@ -163,8 +163,17 @@ function renderWeather(current, forecastResponse) {
   $("windDirection").textContent = current.wind.deg != null ? `Direction ${current.wind.deg}°` : "Current wind";
   $("pressure").innerHTML = `${current.main.pressure}<small> hPa</small>`;
   $("visibility").innerHTML = `${current.visibility != null ? (current.visibility / 1000).toFixed(1) : "--"}<small> km</small>`;
-  $("uvIndex").textContent = "--";
-  $("uvDescription").textContent = "Not included in this API endpoint";
+ // Rain chance for the next 24 hours
+const next24Hours = state.forecast.slice(0, 8);
+
+const rainChance = next24Hours.length
+  ? Math.round(
+      Math.max(...next24Hours.map(item => item.pop ?? 0)) * 100
+    )
+  : 0;
+
+$("rainChance").textContent = `${rainChance}%`;
+$("rainDescription").textContent = "Chance of precipitation";
   $("clouds").innerHTML = `${current.clouds?.all ?? "--"}<small>%</small>`;
   $("sunrise").textContent = formatTime(current.sys?.sunrise, current.timezone || 0);
   $("sunset").textContent = formatTime(current.sys?.sunset, current.timezone || 0);
@@ -172,19 +181,39 @@ function renderWeather(current, forecastResponse) {
   renderForecast();
   updateSaveButton();
 }
+
 function getDailyForecast(items) {
   const days = new Map();
+
   items.forEach(item => {
     const date = new Date(item.dt * 1000);
     const key = date.toISOString().slice(0, 10);
+
     if (!days.has(key)) days.set(key, []);
     days.get(key).push(item);
   });
+
   const today = new Date().toISOString().slice(0, 10);
-  return [...days.entries()].filter(([key]) => key !== today).slice(0, 5).map(([key, entries]) => {
-    const noon = entries.reduce((best, item) => Math.abs(new Date(item.dt * 1000).getUTCHours() - 12) < Math.abs(new Date(best.dt * 1000).getUTCHours() - 12) ? item : best, entries[0]);
-    return { key, item: noon, min: Math.min(...entries.map(x => x.main.temp_min)), max: Math.max(...entries.map(x => x.main.temp_max)) };
-  });
+
+  return [...days.entries()]
+    .filter(([key]) => key !== today)
+    .slice(0, 5)
+    .map(([key, entries]) => {
+      const noon = entries.reduce((best, item) =>
+        Math.abs(new Date(item.dt * 1000).getUTCHours() - 12) <
+        Math.abs(new Date(best.dt * 1000).getUTCHours() - 12)
+          ? item : best, entries[0]);
+
+      return {
+        key,
+        item: noon,
+        min: Math.min(...entries.map(x => x.main.temp_min)),
+        max: Math.max(...entries.map(x => x.main.temp_max)),
+        rainChance: Math.round(
+          Math.max(...entries.map(x => x.pop ?? 0)) * 100
+        )
+      };
+    });
 }
 function renderForecast() {
   const list = getDailyForecast(state.forecast);
@@ -201,6 +230,7 @@ function renderForecast() {
       <div><div class="forecast-day">${dayName}</div><div class="forecast-date">${dateText}</div></div>
       <div class="forecast-icon" aria-label="${weather.description || "Weather"}">${weatherEmoji(weather.main, weather.icon || "")}</div>
       <div class="forecast-desc">${weather.description || ""}</div>
+      <div class="forecast-rain">🌧️ Rain chance: ${day.rainChance}%</div>
       <div class="forecast-temp">${Math.round(day.max)}° <small>${Math.round(day.min)}°</small></div>
     </article>`;
   }).join("");

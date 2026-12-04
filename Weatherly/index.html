@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,10 +41,12 @@
           <input id="cityInput" type="search" placeholder="Search any city..." autocomplete="off" aria-label="City name">
           <button type="submit">Search <span>→</span></button>
         </form>
+
         <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
 
         <div class="loading-panel hidden" id="loadingPanel">
-          <span class="spinner"></span><span>Checking the skies...</span>
+          <span class="spinner"></span>
+          <span>Checking the skies...</span>
         </div>
 
         <section class="weather-hero" id="weatherHero" aria-label="Current weather">
@@ -56,6 +59,7 @@
             </div>
             <button class="save-button" id="saveCityButton" aria-label="Save this city" title="Save city">♡</button>
           </div>
+
           <div class="hero-main">
             <div class="temperature-wrap">
               <div class="temperature" id="temperature">--<span>°</span></div>
@@ -63,6 +67,7 @@
             </div>
             <div class="weather-art" id="weatherArt" aria-hidden="true">☀️</div>
           </div>
+
           <div class="hero-bottom">
             <span id="weatherSummary">Search a city to see live conditions</span>
             <span id="updatedAt">Waiting for weather data</span>
@@ -70,61 +75,194 @@
         </section>
 
         <div class="section-heading">
-          <div><p class="eyebrow">AT A GLANCE</p><h2>Today's highlights</h2></div>
+          <div>
+            <p class="eyebrow">AT A GLANCE</p>
+            <h2>Today's highlights</h2>
+          </div>
           <span class="section-chip">LIVE METRICS</span>
         </div>
+
         <div class="metrics-grid">
-          <article class="metric-card"><div class="metric-label"><span class="metric-icon">💧</span> Humidity</div><strong id="humidity">--<small>%</small></strong><p>Moisture in the air</p></article>
-          <article class="metric-card"><div class="metric-label"><span class="metric-icon">➤</span> Wind speed</div><strong id="wind">--<small> km/h</small></strong><p id="windDirection">Current wind</p></article>
-          <article class="metric-card"><div class="metric-label"><span class="metric-icon">◉</span> Pressure</div><strong id="pressure">--<small> hPa</small></strong><p>Atmospheric pressure</p></article>
-          <article class="metric-card"><div class="metric-label"><span class="metric-icon">◌</span> Visibility</div><strong id="visibility">--<small> km</small></strong><p>How far you can see</p></article>
-          <article class="metric-card"><div class="metric-label"><span class="metric-icon">☀</span> UV index</div><strong id="uvIndex">--</strong><p id="uvDescription">Not available</p></article>
-          <article class="metric-card"><div class="metric-label"><span class="metric-icon">☁</span> Cloud cover</div><strong id="clouds">--<small>%</small></strong><p>Sky coverage</p></article>
+          <article class="metric-card">
+            <div class="metric-label"><span class="metric-icon">💧</span> Humidity</div>
+            <strong id="humidity">--<small>%</small></strong>
+            <p>Moisture in the air</p>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label"><span class="metric-icon">➤</span> Wind speed</div>
+            <strong id="wind">--<small> km/h</small></strong>
+            <p id="windDirection">Current wind</p>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label"><span class="metric-icon">◉</span> Pressure</div>
+            <strong id="pressure">--<small> hPa</small></strong>
+            <p>Atmospheric pressure</p>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label"><span class="metric-icon">◌</span> Visibility</div>
+            <strong id="visibility">--<small> km</small></strong>
+            <p>How far you can see</p>
+          </article>
+
+          <!-- Rain Chance Card -->
+          <article class="metric-card">
+            <div class="metric-label">
+              <span class="metric-icon">🌧️</span> Rain chance
+            </div>
+            <strong id="rainChance">--<small>%</small></strong>
+            <p id="rainDescription">Chance of precipitation</p>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label"><span class="metric-icon">☁</span> Cloud cover</div>
+            <strong id="clouds">--<small>%</small></strong>
+            <p>Sky coverage</p>
+          </article>
         </div>
 
         <div class="sun-grid">
-          <article class="sun-card sunrise"><div><span class="sun-icon">🌅</span><span class="eyebrow">SUNRISE</span></div><strong id="sunrise">--:--</strong><p>Start of daylight</p></article>
-          <article class="sun-card sunset"><div><span class="sun-icon">🌇</span><span class="eyebrow">SUNSET</span></div><strong id="sunset">--:--</strong><p>End of daylight</p></article>
+          <article class="sun-card sunrise">
+            <div>
+              <span class="sun-icon">🌅</span>
+              <span class="eyebrow">SUNRISE</span>
+            </div>
+            <strong id="sunrise">--:--</strong>
+            <p>Start of daylight</p>
+          </article>
+
+          <article class="sun-card sunset">
+            <div>
+              <span class="sun-icon">🌇</span>
+              <span class="eyebrow">SUNSET</span>
+            </div>
+            <strong id="sunset">--:--</strong>
+            <p>End of daylight</p>
+          </article>
         </div>
-        <p class="data-note">Weather data provided by OpenWeather. UV index may be unavailable on some API plans.</p>
+
+        <p class="data-note">
+          Weather data provided by OpenWeather. Rain chance is based on forecast data.
+        </p>
       </section>
 
       <section class="page" id="page-forecast" aria-labelledby="forecastTitle">
-        <div class="page-heading"><p class="eyebrow">PLAN AHEAD</p><h1 id="forecastTitle">5-day forecast<span class="accent">.</span></h1><p class="muted">A little look at what's coming.</p></div>
+        <div class="page-heading">
+          <p class="eyebrow">PLAN AHEAD</p>
+          <h1 id="forecastTitle">5-day forecast<span class="accent">.</span></h1>
+          <p class="muted">A little look at what's coming.</p>
+        </div>
+
         <div class="forecast-location" id="forecastLocation">Forecast for your selected city</div>
+
         <div class="forecast-list" id="forecastList">
-          <div class="empty-state"><span>☁️</span><h3>Your forecast is waiting</h3><p>Search for a city on the Home tab to load its 5-day forecast.</p></div>
+          <div class="empty-state">
+            <span>☁️</span>
+            <h3>Your forecast is waiting</h3>
+            <p>Search for a city on the Home tab to load its 5-day forecast.</p>
+          </div>
         </div>
       </section>
 
       <section class="page" id="page-saved" aria-labelledby="savedTitle">
-        <div class="page-heading"><p class="eyebrow">YOUR FAVOURITES</p><h1>Saved cities<span class="accent">.</span></h1><p class="muted">Keep an eye on the places that matter.</p></div>
+        <div class="page-heading">
+          <p class="eyebrow">YOUR FAVOURITES</p>
+          <h1>Saved cities<span class="accent">.</span></h1>
+          <p class="muted">Keep an eye on the places that matter.</p>
+        </div>
+
         <div class="saved-list" id="savedList">
-          <div class="empty-state"><span>♡</span><h3>No saved cities yet</h3><p>Tap the heart on a city's weather card to save it here.</p></div>
+          <div class="empty-state">
+            <span>♡</span>
+            <h3>No saved cities yet</h3>
+            <p>Tap the heart on a city's weather card to save it here.</p>
+          </div>
         </div>
       </section>
 
       <section class="page" id="page-settings" aria-labelledby="settingsTitle">
-        <div class="page-heading"><p class="eyebrow">MAKE IT YOURS</p><h1>Settings<span class="accent">.</span></h1><p class="muted">A few little things to make Weatherly feel like yours.</p></div>
-        <div class="settings-card">
-          <div class="setting-row"><div><strong>Temperature unit</strong><p>Choose how temperatures are displayed.</p></div><select id="unitSelect" aria-label="Temperature unit"><option value="metric">Celsius (°C)</option><option value="imperial">Fahrenheit (°F)</option></select></div>
-          <div class="setting-row"><div><strong>Appearance</strong><p>Switch between dark and light themes.</p></div><select id="appearanceSelect" aria-label="Appearance"><option value="dark">Midnight purple</option><option value="light">Light lavender</option></select></div>
-          <div class="setting-row"><div><strong>Weatherly installation</strong><p>Install the app on a supported device.</p></div><button class="secondary-button" id="settingsInstallButton">Install app</button></div>
-          <div class="setting-row"><div><strong>Clear saved preferences</strong><p>Reset your saved cities and app preferences.</p></div><button class="danger-button" id="resetButton">Reset</button></div>
+        <div class="page-heading">
+          <p class="eyebrow">MAKE IT YOURS</p>
+          <h1>Settings<span class="accent">.</span></h1>
+          <p class="muted">A few little things to make Weatherly feel like yours.</p>
         </div>
-        <div class="about-card"><div class="about-logo">☁</div><div><strong>Weatherly</strong><p>Your Weather, Your World.</p><small>Made with HTML, CSS and JavaScript.</small></div><span class="version">v1.0</span></div>
-        <p class="settings-note">Weatherly needs an internet connection to retrieve live weather. Previously viewed weather may remain visible on this device.</p>
+
+        <div class="settings-card">
+          <div class="setting-row">
+            <div>
+              <strong>Temperature unit</strong>
+              <p>Choose how temperatures are displayed.</p>
+            </div>
+            <select id="unitSelect" aria-label="Temperature unit">
+              <option value="metric">Celsius (°C)</option>
+              <option value="imperial">Fahrenheit (°F)</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Appearance</strong>
+              <p>Switch between dark and light themes.</p>
+            </div>
+            <select id="appearanceSelect" aria-label="Appearance">
+              <option value="dark">Midnight purple</option>
+              <option value="light">Light lavender</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Weatherly installation</strong>
+              <p>Install the app on a supported device.</p>
+            </div>
+            <button class="secondary-button" id="settingsInstallButton">Install app</button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Clear saved preferences</strong>
+              <p>Reset your saved cities and app preferences.</p>
+            </div>
+            <button class="danger-button" id="resetButton">Reset</button>
+          </div>
+        </div>
+
+        <div class="about-card">
+          <div class="about-logo">☁</div>
+          <div>
+            <strong>Weatherly</strong>
+            <p>Your Weather, Your World.</p>
+            <small>Made with HTML, CSS and JavaScript.</small>
+          </div>
+          <span class="version">v1.0</span>
+        </div>
+
+        <p class="settings-note">
+          Weatherly needs an internet connection to retrieve live weather. Previously viewed weather may remain visible on this device.
+        </p>
       </section>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
-      <button class="nav-item active" data-page="home"><span>⌂</span><small>Home</small></button>
-      <button class="nav-item" data-page="forecast"><span>▤</span><small>Forecast</small></button>
-      <button class="nav-item" data-page="saved"><span>♡</span><small>Saved</small></button>
-      <button class="nav-item" data-page="settings"><span>⚙</span><small>Settings</small></button>
+      <button class="nav-item active" data-page="home">
+        <span>⌂</span><small>Home</small>
+      </button>
+      <button class="nav-item" data-page="forecast">
+        <span>▤</span><small>Forecast</small>
+      </button>
+      <button class="nav-item" data-page="saved">
+        <span>♡</span><small>Saved</small>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <span>⚙</span><small>Settings</small>
+      </button>
     </nav>
   </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="script.js"></script>
 </body>
 </html>
